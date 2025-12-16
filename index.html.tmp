@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Dental & Aesthetics | Premium Dental Tourism in Albania</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --soft-slate: #f8fafc;
+            --deep-teal: #0f766e;
+            --muted-gold: #d4af37;
+            --dark-text: #1e293b;
+            --light-text: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--soft-slate);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Glassmorphism Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-teal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--muted-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--deep-teal);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--muted-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: rgba(15, 118, 110, 0.1);
+            border-radius: 50px;
+        }
+
+        .language-switcher button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 50%;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .language-switcher button:hover {
+            transform: scale(1.1);
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .language-switcher button.active {
+            background: rgba(212, 175, 55, 0.3);
+            transform: scale(1.15);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--deep-teal);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.92) 0%, rgba(15, 118, 110, 0.88) 100%),
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            padding: 2rem;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            color: var(--white);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--muted-gold);
+            color: var(--dark-text);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #c09b2e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Medical Tourism Process */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--deep-teal), var(--muted-gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .process-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .process-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--deep-teal), #0d9488);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
+        }
+
+        .process-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .process-card p {
+            color: var(--light-text);
+            line-height: 1.7;
+        }
+
+        .concierge-highlight {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(15, 118, 110, 0.1));
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .concierge-highlight h3 {
+            font-size: 1.8rem;
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .concierge-highlight p {
+            text-align: center;
+            color: var(--light-text);
+            font-size: 1.1rem;
+        }
+
+        /* Before/After Slider */
+        .before-after-section {
+            background: var(--white);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .before-after-container {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .before-after-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .before-image {
+            background: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .after-image {
+            background: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--muted-gold);
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-teal);
+            font-size: 1.2rem;
+        }
+
+        .slider-label {
+            position: absolute;
+            top: 20px;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--white);
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .label-before {
+            left: 20px;
+        }
+
+        .label-after {
+            right: 20px;
+        }
+
+        /* AI Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .chat-button {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--deep-teal), #0d9488);
+            border-radius: 50%;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(15, 118, 110, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(15, 118, 110, 0.5);
+        }
+
+        .chat-button.active {
+            background: var(--muted-gold);
+        }
+
+        .chat-interface {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 380px;
+            height: 550px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideInUp 0.3s ease;
+        }
+
+        .chat-interface.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--deep-teal), #0d9488);
+            color: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--muted-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .chat-status {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-status h4 {
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 0.2rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .chat-close:hover {
+            opacity: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: var(--soft-slate);
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.8rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--deep-teal);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: var(--muted-gold);
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 1rem 1.2rem;
+            border-radius: 15px;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .message.user .message-content {
+            background: var(--deep-teal);
+            color: var(--white);
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 0.3rem;
+            padding: 1rem 1.2rem;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--light-text);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .chat-input-container {
+            padding: 1rem 1.5rem;
+            background: var(--white);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--deep-teal);
+        }
+
+        .chat-send {
+            width: 45px;
+            height: 45px;
+            background: var(--deep-teal);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send:hover {
+            background: #0d9488;
+            transform: scale(1.05);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            border-color: var(--muted-gold);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--deep-teal);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(212, 175, 55, 0.1));
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.2), rgba(212, 175, 55, 0.2));
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--deep-teal);
+        }
+
+        .service-card p {
+            color: var(--light-text);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0a5d56, var(--deep-teal));
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--muted-gold);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--muted-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--muted-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                display: none;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .before-after-container {
+                height: 350px;
+            }
+
+            .chat-interface {
+                width: calc(100vw - 40px);
+                right: -10px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .before-after-container {
+                height: 280px;
+            }
+
+            .chat-button {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                Lumina <span>Dental</span>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-translate="nav.home">Home</a></li>
+                <li><a href="#services" data-translate="nav.services">Services</a></li>
+                <li><a href="#process" data-translate="nav.process">Process</a></li>
+                <li><a href="#results" data-translate="nav.results">Results</a></li>
+                <li><a href="#contact" data-translate="nav.contact">Contact</a></li>
+            </ul>
+
+            <div class="language-switcher">
+                <button onclick="changeLanguage('en')" class="lang-btn active" id="lang-en" title="English">🇬🇧</button>
+                <button onclick="changeLanguage('it')" class="lang-btn" id="lang-it" title="Italian">🇮🇹</button>
+                <button onclick="changeLanguage('sq')" class="lang-btn" id="lang-sq" title="Albanian">🇦🇱</button>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-translate="hero.title">Swiss Precision. Albanian Hospitality.</h1>
+            <p class="hero-subtitle" data-translate="hero.subtitle">Experience world-class dental care in the heart of the Mediterranean. Save up to 70% while enjoying a luxurious medical tourism experience.</p>
+
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openChat()">
+                    <span data-translate="hero.cta1">Get Your Free Quote</span> <i class="fas fa-sparkles"></i>
+                </button>
+                <a href="https://wa.me/355123456789" class="btn btn-secondary" target="_blank">
+                    <span data-translate="hero.cta2">WhatsApp Consultation</span> 💬
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-header reveal">
+            <h2 data-translate="services.title">Our Premium Services</h2>
+            <p data-translate="services.subtitle">From complete smile makeovers to advanced aesthetic procedures</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-tooth"></i></div>
+                <h3 data-translate="services.dental.title">Dental Implants</h3>
+                <p data-translate="services.dental.description">Swiss-quality implants with lifetime warranty. Replace missing teeth with permanent, natural-looking solutions.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-gem"></i></div>
+                <h3 data-translate="services.veneers.title">Porcelain Veneers</h3>
+                <p data-translate="services.veneers.description">Transform your smile with custom-crafted veneers. Achieve Hollywood perfection in just 2 visits.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-smile-beam"></i></div>
+                <h3 data-translate="services.whitening.title">Smile Makeover</h3>
+                <p data-translate="services.whitening.description">Comprehensive treatment combining multiple procedures for your dream smile transformation.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">💉</div>
+                <h3 data-translate="services.aesthetics.title">Facial Aesthetics</h3>
+                <p data-translate="services.aesthetics.description">Botox, fillers, and advanced skin treatments to complement your beautiful new smile.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🔬</div>
+                <h3 data-translate="services.orthodontics.title">Invisible Aligners</h3>
+                <p data-translate="services.orthodontics.description">Straighten your teeth discreetly with clear aligners. Modern orthodontics without metal braces.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🏥</div>
+                <h3 data-translate="services.surgery.title">Oral Surgery</h3>
+                <p data-translate="services.surgery.description">Advanced surgical procedures performed by certified specialists in state-of-the-art facilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Tourism Process -->
+    <section class="section" id="process" style="background: var(--white);">
+        <div class="section-header reveal">
+            <h2 data-translate="process.title">Your Medical Tourism Journey</h2>
+            <p data-translate="process.subtitle">We handle everything from consultation to recovery</p>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-card reveal">
+                <div class="process-number">1</div>
+                <h3 data-translate="process.step1.title">Send X-Rays</h3>
+                <p data-translate="process.step1.description">Upload your dental records or X-rays through our secure portal. Our specialists will review and create your personalized treatment plan within 24 hours.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="process-number">2</div>
+                <h3 data-translate="process.step2.title">We Book Everything</h3>
+                <p data-translate="process.step2.description">Flight arrangements, luxury hotel accommodations, and airport transfers - all organized by our dedicated concierge team. Arrive stress-free.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="process-number">3</div>
+                <h3 data-translate="process.step3.title">Premium Treatment</h3>
+                <p data-translate="process.step3.description">Receive world-class treatment in our state-of-the-art clinic. Modern technology, experienced specialists, and Swiss-quality standards throughout.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="process-number">4</div>
+                <h3 data-translate="process.step4.title">Enjoy & Recover</h3>
+                <p data-translate="process.step4.description">Explore Albania's stunning beaches and historic sites during your recovery. We provide tourism recommendations and arrange guided excursions.</p>
+            </div>
+        </div>
+
+        <div class="concierge-highlight reveal">
+            <h3 data-translate="concierge.title">🌟 Full Concierge Service Included</h3>
+            <p data-translate="concierge.description">We don't just handle your dental care - we manage your entire journey. From luxury accommodations at 5-star hotels to private airport transfers, guided tours, and 24/7 support in your language. Focus on your treatment and enjoy Albania; we handle the rest.</p>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section class="section" id="results">
+        <div class="section-header reveal">
+            <h2 data-translate="results.title">Real Transformations</h2>
+            <p data-translate="results.subtitle">See the life-changing results our patients achieve</p>
+        </div>
+
+        <div class="before-after-section reveal">
+            <div class="before-after-container" id="beforeAfterContainer">
+                <div class="before-after-image before-image"></div>
+                <div class="before-after-image after-image" id="afterImage"></div>
+                <div class="slider-handle" id="sliderHandle">
+                    <div class="slider-button">⬌</div>
+                </div>
+                <div class="slider-label label-before" data-translate="results.before">BEFORE</div>
+                <div class="slider-label label-after" data-translate="results.after">AFTER</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-translate="footer.about.title">Lumina Dental & Aesthetics</h3>
+                <p data-translate="footer.about.description">Albania's premier destination for dental tourism. Combining Swiss precision with warm Albanian hospitality since 2015.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                    <a href="#" aria-label="YouTube">🎥</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-translate="footer.services.title">Services</h3>
+                <p><a href="#services" data-translate="footer.services.implants">Dental Implants</a></p>
+                <p><a href="#services" data-translate="footer.services.veneers">Porcelain Veneers</a></p>
+                <p><a href="#services" data-translate="footer.services.makeover">Smile Makeover</a></p>
+                <p><a href="#services" data-translate="footer.services.aesthetics">Facial Aesthetics</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-translate="footer.contact.title">Contact Us</h3>
+                <p>📍 Tirana, Albania</p>
+                <p>📞 +355 12 345 6789</p>
+                <p><i class="fas fa-envelope"></i> info@luminadental.al</p>
+                <p>🕐 Mon-Sat: 9:00-19:00</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 data-translate="footer.resources.title">Resources</h3>
+                <p><a href="#process" data-translate="footer.resources.process">Treatment Process</a></p>
+                <p><a href="#" data-translate="footer.resources.pricing">Price List</a></p>
+                <p><a href="#" data-translate="footer.resources.faq">FAQ</a></p>
+                <p><a href="#" data-translate="footer.resources.testimonials">Patient Stories</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Lumina Dental & Aesthetics. <span data-translate="footer.rights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <!-- AI Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-button" id="chatButton" onclick="toggleChat()" aria-label="Chat with AI">
+            💬
+        </button>
+
+        <div class="chat-interface" id="chatInterface">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">🤖</div>
+                    <div class="chat-status">
+                        <h4 data-translate="chat.assistant">Lumina AI Assistant</h4>
+                        <div class="status-indicator">
+                            <span class="status-dot"></span>
+                            <span data-translate="chat.online">Online Now</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">×</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be added here dynamically -->
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" data-translate-placeholder="chat.placeholder" placeholder="Type your message...">
+                <button class="chat-send" onclick="sendMessage()" aria-label="Send message">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== MULTI-LANGUAGE SYSTEM ====================
+        const translations = {
+            en: {
+                nav: {
+                    home: "Home",
+                    services: "Services",
+                    process: "Process",
+                    results: "Results",
+                    contact: "Contact"
+                },
+                hero: {
+                    title: "Swiss Precision. Albanian Hospitality.",
+                    subtitle: "Experience world-class dental care in the heart of the Mediterranean. Save up to 70% while enjoying a luxurious medical tourism experience.",
+                    cta1: "Get Your Free Quote",
+                    cta2: "WhatsApp Consultation"
+                },
+                services: {
+                    title: "Our Premium Services",
+                    subtitle: "From complete smile makeovers to advanced aesthetic procedures",
+                    dental: {
+                        title: "Dental Implants",
+                        description: "Swiss-quality implants with lifetime warranty. Replace missing teeth with permanent, natural-looking solutions."
+                    },
+                    veneers: {
+                        title: "Porcelain Veneers",
+                        description: "Transform your smile with custom-crafted veneers. Achieve Hollywood perfection in just 2 visits."
+                    },
+                    whitening: {
+                        title: "Smile Makeover",
+                        description: "Comprehensive treatment combining multiple procedures for your dream smile transformation."
+                    },
+                    aesthetics: {
+                        title: "Facial Aesthetics",
+                        description: "Botox, fillers, and advanced skin treatments to complement your beautiful new smile."
+                    },
+                    orthodontics: {
+                        title: "Invisible Aligners",
+                        description: "Straighten your teeth discreetly with clear aligners. Modern orthodontics without metal braces."
+                    },
+                    surgery: {
+                        title: "Oral Surgery",
+                        description: "Advanced surgical procedures performed by certified specialists in state-of-the-art facilities."
+                    }
+                },
+                process: {
+                    title: "Your Medical Tourism Journey",
+                    subtitle: "We handle everything from consultation to recovery",
+                    step1: {
+                        title: "Send X-Rays",
+                        description: "Upload your dental records or X-rays through our secure portal. Our specialists will review and create your personalized treatment plan within 24 hours."
+                    },
+                    step2: {
+                        title: "We Book Everything",
+                        description: "Flight arrangements, luxury hotel accommodations, and airport transfers - all organized by our dedicated concierge team. Arrive stress-free."
+                    },
+                    step3: {
+                        title: "Premium Treatment",
+                        description: "Receive world-class treatment in our state-of-the-art clinic. Modern technology, experienced specialists, and Swiss-quality standards throughout."
+                    },
+                    step4: {
+                        title: "Enjoy & Recover",
+                        description: "Explore Albania's stunning beaches and historic sites during your recovery. We provide tourism recommendations and arrange guided excursions."
+                    }
+                },
+                concierge: {
+                    title: "🌟 Full Concierge Service Included",
+                    description: "We don't just handle your dental care - we manage your entire journey. From luxury accommodations at 5-star hotels to private airport transfers, guided tours, and 24/7 support in your language. Focus on your treatment and enjoy Albania; we handle the rest."
+                },
+                results: {
+                    title: "Real Transformations",
+                    subtitle: "See the life-changing results our patients achieve",
+                    before: "BEFORE",
+                    after: "AFTER"
+                },
+                footer: {
+                    about: {
+                        title: "Lumina Dental & Aesthetics",
+                        description: "Albania's premier destination for dental tourism. Combining Swiss precision with warm Albanian hospitality since 2015."
+                    },
+                    services: {
+                        title: "Services",
+                        implants: "Dental Implants",
+                        veneers: "Porcelain Veneers",
+                        makeover: "Smile Makeover",
+                        aesthetics: "Facial Aesthetics"
+                    },
+                    contact: {
+                        title: "Contact Us"
+                    },
+                    resources: {
+                        title: "Resources",
+                        process: "Treatment Process",
+                        pricing: "Price List",
+                        faq: "FAQ",
+                        testimonials: "Patient Stories"
+                    },
+                    rights: "All rights reserved."
+                },
+                chat: {
+                    assistant: "Lumina AI Assistant",
+                    online: "Online Now",
+                    placeholder: "Type your message...",
+                    greeting: "Hello! 👋 I'm your Lumina AI assistant. I'm here to help you with:\n\n• Free treatment quotes\n• Price comparisons\n• Booking assistance\n• Travel arrangements\n• Any questions about our services\n\nHow can I help you today?",
+                    response1: "That's a great question! Our dental implants start from €450 per implant, which is 60-70% less than UK/US prices. This includes the Swiss-quality implant, abutment, and crown.\n\nWould you like a detailed quote for your specific case?",
+                    response2: "I'd be happy to help! To provide an accurate quote, I'll need:\n\n1. Recent dental X-rays\n2. Photos of your current smile\n3. Description of what you'd like to improve\n\nYou can email these to quotes@luminadental.al or upload via WhatsApp. We'll respond within 24 hours!",
+                    response3: "Our all-inclusive packages cover:\n\n✓ All dental treatments\n✓ Airport pickup & transfers\n✓ 5-star hotel accommodation\n✓ Treatment coordinator\n✓ Local SIM card\n✓ City tour\n\nYou just need to book your flight! Would you like to see package options?"
+                }
+            },
+            it: {
+                nav: {
+                    home: "Home",
+                    services: "Servizi",
+                    process: "Processo",
+                    results: "Risultati",
+                    contact: "Contatti"
+                },
+                hero: {
+                    title: "Precisione Svizzera. Ospitalità Albanese.",
+                    subtitle: "Vivi cure dentali di livello mondiale nel cuore del Mediterraneo. Risparmia fino al 70% godendo di un'esperienza di turismo medico di lusso.",
+                    cta1: "Richiedi Preventivo Gratuito",
+                    cta2: "Consulenza WhatsApp"
+                },
+                services: {
+                    title: "I Nostri Servizi Premium",
+                    subtitle: "Dai makeover completi del sorriso alle procedure estetiche avanzate",
+                    dental: {
+                        title: "Impianti Dentali",
+                        description: "Impianti di qualità svizzera con garanzia a vita. Sostituisci i denti mancanti con soluzioni permanenti dall'aspetto naturale."
+                    },
+                    veneers: {
+                        title: "Faccette in Porcellana",
+                        description: "Trasforma il tuo sorriso con faccette personalizzate. Raggiungi la perfezione hollywoodiana in sole 2 visite."
+                    },
+                    whitening: {
+                        title: "Makeover del Sorriso",
+                        description: "Trattamento completo che combina più procedure per la trasformazione del tuo sorriso da sogno."
+                    },
+                    aesthetics: {
+                        title: "Estetica Facciale",
+                        description: "Botox, filler e trattamenti avanzati per la pelle per completare il tuo bellissimo nuovo sorriso."
+                    },
+                    orthodontics: {
+                        title: "Allineatori Invisibili",
+                        description: "Raddrizza i denti in modo discreto con allineatori trasparenti. Ortodonzia moderna senza apparecchi metallici."
+                    },
+                    surgery: {
+                        title: "Chirurgia Orale",
+                        description: "Procedure chirurgiche avanzate eseguite da specialisti certificati in strutture all'avanguardia."
+                    }
+                },
+                process: {
+                    title: "Il Tuo Viaggio di Turismo Medico",
+                    subtitle: "Gestiamo tutto, dalla consulenza alla guarigione",
+                    step1: {
+                        title: "Invia Radiografie",
+                        description: "Carica i tuoi documenti dentali o radiografie tramite il nostro portale sicuro. I nostri specialisti valuteranno e creeranno il tuo piano di trattamento personalizzato entro 24 ore."
+                    },
+                    step2: {
+                        title: "Prenotiamo Tutto",
+                        description: "Voli, sistemazioni in hotel di lusso e trasferimenti aeroportuali - tutto organizzato dal nostro team concierge dedicato. Arrivi senza stress."
+                    },
+                    step3: {
+                        title: "Trattamento Premium",
+                        description: "Ricevi cure di livello mondiale nella nostra clinica all'avanguardia. Tecnologia moderna, specialisti esperti e standard di qualità svizzera."
+                    },
+                    step4: {
+                        title: "Goditi e Recupera",
+                        description: "Esplora le splendide spiagge e i siti storici dell'Albania durante la convalescenza. Forniamo raccomandazioni turistiche e organizziamo escursioni guidate."
+                    }
+                },
+                concierge: {
+                    title: "🌟 Servizio Concierge Completo Incluso",
+                    description: "Non gestiamo solo le tue cure dentali - gestiamo l'intero viaggio. Dalle sistemazioni di lusso in hotel a 5 stelle ai trasferimenti privati dall'aeroporto, tour guidati e supporto 24/7 nella tua lingua. Concentrati sul trattamento e goditi l'Albania; noi gestiamo il resto."
+                },
+                results: {
+                    title: "Trasformazioni Reali",
+                    subtitle: "Guarda i risultati che cambiano la vita dei nostri pazienti",
+                    before: "PRIMA",
+                    after: "DOPO"
+                },
+                footer: {
+                    about: {
+                        title: "Lumina Dental & Aesthetics",
+                        description: "La destinazione premier dell'Albania per il turismo dentale. Unisce precisione svizzera con calda ospitalità albanese dal 2015."
+                    },
+                    services: {
+                        title: "Servizi",
+                        implants: "Impianti Dentali",
+                        veneers: "Faccette in Porcellana",
+                        makeover: "Makeover del Sorriso",
+                        aesthetics: "Estetica Facciale"
+                    },
+                    contact: {
+                        title: "Contattaci"
+                    },
+                    resources: {
+                        title: "Risorse",
+                        process: "Processo di Trattamento",
+                        pricing: "Listino Prezzi",
+                        faq: "FAQ",
+                        testimonials: "Storie dei Pazienti"
+                    },
+                    rights: "Tutti i diritti riservati."
+                },
+                chat: {
+                    assistant: "Assistente AI Lumina",
+                    online: "Online Ora",
+                    placeholder: "Scrivi il tuo messaggio...",
+                    greeting: "Ciao! 👋 Sono il tuo assistente AI Lumina. Sono qui per aiutarti con:\n\n• Preventivi gratuiti\n• Confronto prezzi\n• Assistenza prenotazioni\n• Organizzazione viaggi\n• Qualsiasi domanda sui nostri servizi\n\nCome posso aiutarti oggi?",
+                    response1: "Ottima domanda! I nostri impianti dentali partono da €450 per impianto, che è il 60-70% in meno rispetto ai prezzi UK/USA. Questo include l'impianto di qualità svizzera, moncone e corona.\n\nVorresti un preventivo dettagliato per il tuo caso specifico?",
+                    response2: "Sarò felice di aiutarti! Per fornire un preventivo accurato, avrò bisogno di:\n\n1. Radiografie dentali recenti\n2. Foto del tuo sorriso attuale\n3. Descrizione di cosa vorresti migliorare\n\nPuoi inviarle via email a quotes@luminadental.al o caricarle tramite WhatsApp. Risponderemo entro 24 ore!",
+                    response3: "I nostri pacchetti all-inclusive coprono:\n\n✓ Tutti i trattamenti dentali\n✓ Trasferimento aeroportuale\n✓ Sistemazione hotel 5 stelle\n✓ Coordinatore del trattamento\n✓ Scheda SIM locale\n✓ Tour della città\n\nDevi solo prenotare il volo! Vorresti vedere le opzioni del pacchetto?"
+                }
+            },
+            sq: {
+                nav: {
+                    home: "Kreu",
+                    services: "Shërbimet",
+                    process: "Procesi",
+                    results: "Rezultatet",
+                    contact: "Kontakti"
+                },
+                hero: {
+                    title: "Saktësi Zvicerane. Mikpritje Shqiptare.",
+                    subtitle: "Përjetoni kujdes dentar botëror në zemër të Mesdheut. Kurseni deri në 70% duke shijuar një përvojë luksoze të turizmit mjekësor.",
+                    cta1: "Merrni Ofertën Falas",
+                    cta2: "Konsulencë WhatsApp"
+                },
+                services: {
+                    title: "Shërbimet Tona Premium",
+                    subtitle: "Nga ndryshime të plota të buzëqeshjes deri te procedurat estetike të avancuara",
+                    dental: {
+                        title: "Implantet Dentare",
+                        description: "Implante me cilësi zvicerane me garanci për jetën. Zëvendësoni dhëmbët e humbur me zgjidhje të përhershme dhe natyrale."
+                    },
+                    veneers: {
+                        title: "Veneers Porcelani",
+                        description: "Transformoni buzëqeshjen tuaj me veneers të personalizuar. Arrini perfeksionin hollywoodian në vetëm 2 vizita."
+                    },
+                    whitening: {
+                        title: "Ndryshimi i Buzëqeshjes",
+                        description: "Trajtim gjithëpërfshirës që kombinon procedura të shumta për transformimin e ëndërruar të buzëqeshjes suaj."
+                    },
+                    aesthetics: {
+                        title: "Estetika Faciale",
+                        description: "Botox, mbushës dhe trajtime të avancuara të lëkurës për të plotësuar buzëqeshjen tuaj të re të bukur."
+                    },
+                    orthodontics: {
+                        title: "Drejtues të Padukshëm",
+                        description: "Drejtoni dhëmbët tuaj në mënyrë diskrete me drejtues të qartë. Ortodonti moderne pa braketa metalike."
+                    },
+                    surgery: {
+                        title: "Kirurgji Orale",
+                        description: "Procedura kirurgjikale të avancuara të kryera nga specialistë të certifikuar në ambiente bashkëkohore."
+                    }
+                },
+                process: {
+                    title: "Udhëtimi Juaj i Turizmit Mjekësor",
+                    subtitle: "Ne menaxhojmë gjithçka nga konsulta deri te shërimi",
+                    step1: {
+                        title: "Dërgo Radiografi",
+                        description: "Ngarko dokumentet e tua dentare ose radiografi përmes portalit tonë të sigurt. Specialistët tanë do të rishikojnë dhe krijojnë planin tuaj personal të trajtimit brenda 24 orëve."
+                    },
+                    step2: {
+                        title: "Ne Rezervojmë Gjithçka",
+                        description: "Aranzhime fluturimi, akomodim në hotel luksi dhe transferta nga aeroporti - të gjitha të organizuara nga ekipi ynë i dedikuar concierge. Arrini pa stres."
+                    },
+                    step3: {
+                        title: "Trajtim Premium",
+                        description: "Merrni trajtim botëror në klinikën tonë bashkëkohore. Teknologji moderne, specialistë me përvojë dhe standarde zvicerane të cilësisë."
+                    },
+                    step4: {
+                        title: "Shijoni dhe Rikuperohuni",
+                        description: "Eksploroni plazhet mahnitëse dhe vendet historike të Shqipërisë gjatë rikuperimit tuaj. Ofrojmë rekomandime turistike dhe organizojmë ekskursione me guidë."
+                    }
+                },
+                concierge: {
+                    title: "🌟 Shërbim i Plotë Concierge i Përfshirë",
+                    description: "Ne nuk menaxhojmë vetëm kujdesin tuaj dentar - menaxhojmë gjithë udhëtimin tuaj. Nga akomodimet luksoze në hotele 5 yje deri te transfertat private nga aeroporti, turet me guidë dhe mbështetje 24/7 në gjuhën tuaj. Përqendrohuni te trajtimi dhe shijoni Shqipërinë; ne menaxhojmë pjesën tjetër."
+                },
+                results: {
+                    title: "Transformime Reale",
+                    subtitle: "Shikoni rezultatet që ndryshojnë jetën e pacientëve tanë",
+                    before: "PARA",
+                    after: "PAS"
+                },
+                footer: {
+                    about: {
+                        title: "Lumina Dental & Aesthetics",
+                        description: "Destinacioni kryesor i Shqipërisë për turizmin dentar. Duke kombinuar saktësinë zvicerane me mikpritjen e ngrohtë shqiptare që nga 2015."
+                    },
+                    services: {
+                        title: "Shërbimet",
+                        implants: "Implantet Dentare",
+                        veneers: "Veneers Porcelani",
+                        makeover: "Ndryshimi i Buzëqeshjes",
+                        aesthetics: "Estetika Faciale"
+                    },
+                    contact: {
+                        title: "Na Kontaktoni"
+                    },
+                    resources: {
+                        title: "Burimet",
+                        process: "Procesi i Trajtimit",
+                        pricing: "Lista e Çmimeve",
+                        faq: "Pyetje të Shpeshta",
+                        testimonials: "Historitë e Pacientëve"
+                    },
+                    rights: "Të gjitha të drejtat e rezervuara."
+                },
+                chat: {
+                    assistant: "Asistenti AI Lumina",
+                    online: "Online Tani",
+                    placeholder: "Shkruani mesazhin tuaj...",
+                    greeting: "Përshëndetje! 👋 Unë jam asistenti juaj AI Lumina. Jam këtu për t'ju ndihmuar me:\n\n• Oferta falas trajtimi\n• Krahasime çmimesh\n• Ndihmë rezervimi\n• Aranzhime udhëtimi\n• Çdo pyetje rreth shërbimeve tona\n\nSi mund t'ju ndihmoj sot?",
+                    response1: "Pyetje e shkëlqyer! Implantet tona dentare fillojnë nga €450 për implant, që është 60-70% më pak se çmimet në UK/SHBA. Kjo përfshin implant me cilësi zvicerane, abutment dhe kurorë.\n\nDo të donit një ofertë të detajuar për rastin tuaj specifik?",
+                    response2: "Do të jem i lumtur t'ju ndihmoj! Për të ofruar një ofertë të saktë, do të më duhen:\n\n1. Radiografi dentare të fundit\n2. Foto të buzëqeshjes tuaj aktuale\n3. Përshkrim i asaj që dëshironi të përmirësoni\n\nMund t'i dërgoni në quotes@luminadental.al ose t'i ngarkoni përmes WhatsApp. Do të përgjigjemi brenda 24 orëve!",
+                    response3: "Paketat tona gjithëpërfshirëse mbulojnë:\n\n✓ Të gjitha traktjimet dentare\n✓ Transfer nga aeroporti\n✓ Akomodim në hotel 5 yje\n✓ Koordinator trajtimi\n✓ Kartë SIM lokale\n✓ Tur i qytetit\n\nJu vetëm duhet të rezervoni fluturimin! Do të donit të shihni opsionet e paketave?"
+                }
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`lang-${lang}`).classList.add('active');
+
+            // Update all translated elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const keys = element.getAttribute('data-translate').split('.');
+                let translation = translations[lang];
+
+                keys.forEach(key => {
+                    translation = translation[key];
+                });
+
+                element.textContent = translation;
+            });
+
+            // Update placeholder
+            const chatInput = document.getElementById('chatInput');
+            const placeholderKey = chatInput.getAttribute('data-translate-placeholder');
+            if (placeholderKey) {
+                const keys = placeholderKey.split('.');
+                let translation = translations[lang];
+                keys.forEach(key => {
+                    translation = translation[key];
+                });
+                chatInput.placeholder = translation;
+            }
+
+            // Reset chat with new language greeting
+            if (document.getElementById('chatInterface').classList.contains('active')) {
+                initializeChat();
+            }
+        }
+
+        // ==================== NAVBAR SCROLL EFFECT ====================
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== MOBILE MENU ====================
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ==================== SCROLL REVEAL ANIMATION ====================
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 100;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // ==================== BEFORE/AFTER SLIDER ====================
+        const beforeAfterContainer = document.getElementById('beforeAfterContainer');
+        const afterImage = document.getElementById('afterImage');
+        const sliderHandle = document.getElementById('sliderHandle');
+
+        let isDragging = false;
+
+        function updateSlider(clientX) {
+            const rect = beforeAfterContainer.getBoundingClientRect();
+            let offsetX = clientX - rect.left;
+
+            // Constrain to container bounds
+            offsetX = Math.max(0, Math.min(offsetX, rect.width));
+
+            const percentage = (offsetX / rect.width) * 100;
+
+            afterImage.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            sliderHandle.style.left = `${percentage}%`;
+        }
+
+        // Mouse events
+        sliderHandle.addEventListener('mousedown', () => {
+            isDragging = true;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                updateSlider(e.clientX);
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Touch events for mobile
+        sliderHandle.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            e.preventDefault();
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging) {
+                updateSlider(e.touches[0].clientX);
+            }
+        });
+
+        document.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        // Click anywhere on container to move slider
+        beforeAfterContainer.addEventListener('click', (e) => {
+            if (e.target !== sliderHandle && !sliderHandle.contains(e.target)) {
+                updateSlider(e.clientX);
+            }
+        });
+
+        // ==================== AI CHAT WIDGET ====================
+        let chatInitialized = false;
+        let messageCount = 0;
+
+        function toggleChat() {
+            const chatInterface = document.getElementById('chatInterface');
+            const chatButton = document.getElementById('chatButton');
+
+            chatInterface.classList.toggle('active');
+            chatButton.classList.toggle('active');
+
+            if (chatInterface.classList.contains('active') && !chatInitialized) {
+                initializeChat();
+                chatInitialized = true;
+            }
+        }
+
+        function openChat() {
+            const chatInterface = document.getElementById('chatInterface');
+            const chatButton = document.getElementById('chatButton');
+
+            if (!chatInterface.classList.contains('active')) {
+                chatInterface.classList.add('active');
+                chatButton.classList.add('active');
+
+                if (!chatInitialized) {
+                    initializeChat();
+                    chatInitialized = true;
+                }
+            }
+        }
+
+        function initializeChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            messageCount = 0;
+
+            // Add AI greeting
+            setTimeout(() => {
+                addMessage('ai', translations[currentLanguage].chat.greeting);
+            }, 500);
+        }
+
+        function addMessage(sender, text) {
+            const chatMessages = document.getElementById('chatMessages');
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = sender === 'ai' ? '🤖' : '👤';
+
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            content.textContent = text;
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ai';
+            messageDiv.id = 'typing-indicator';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = '🤖';
+
+            const content = document.createElement('div');
+            content.className = 'message-content';
+
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+
+            content.appendChild(typingDiv);
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+
+            if (message === '') return;
+
+            // Add user message
+            addMessage('user', message);
+            chatInput.value = '';
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate AI response
+            setTimeout(() => {
+                removeTypingIndicator();
+
+                // Cycle through different responses
+                const responses = [
+                    translations[currentLanguage].chat.response1,
+                    translations[currentLanguage].chat.response2,
+                    translations[currentLanguage].chat.response3
+                ];
+
+                addMessage('ai', responses[messageCount % responses.length]);
+                messageCount++;
+            }, 1500 + Math.random() * 1000);
+        }
+
+        // Send message on Enter key
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
